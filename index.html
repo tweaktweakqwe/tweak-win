@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tweak — Windows Gaming &amp; Latency Optimizer</title>
+<meta name="description" content="เครื่องมือปรับแต่ง Windows 10/11 สำหรับเล่นเกมและลด Latency ครบจบในไฟล์เดียว พร้อมข้อมูลเวอร์ชันและค่า SHA-256" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%231A1A1D' stroke='%23323237' stroke-width='2.5'/%3E%3Cpolygon points='35,13 18,35 31,35 28,51 46,29 33,29' fill='%23EAEAEA'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#ffffff17;--mute:#acacb6;--panel:#18181b}
+body{margin:0;background:radial-gradient(ellipse 65% 460px at 50% 0,#1e1e23,transparent),#101012;color:#f3f3f6;font:15px/1.65 Inter,"IBM Plex Sans Thai","Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:960px;padding:34px 26px;margin:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #babfcc;outline-offset:4px}
+.topbar,.brand,.brand-icon,.badges,.cta-row,.btn,.cmd-box,.release-hdr,.sha-row{display:flex;align-items:center;gap:12px}
+.topbar,.cmd-box,.release-hdr,.sha-row{justify-content:space-between}
+.topbar{margin-bottom:24px;padding:0 3px}
+.brand-icon{width:46px;height:46px;justify-content:center;border-radius:14px;background:linear-gradient(150deg,#393a41,#1a1a1f);border:1px solid #ffffff26;box-shadow:inset 0 1px #ffffff13,0 5px 15px #0003}
+.brand-icon svg{width:31px;height:31px}
+.brand-name{font-size:23px;font-weight:700;letter-spacing:-.8px;line-height:1.2}
+.brand-sub,.pill,.cmd-label,.footer{font-size:12px;color:var(--mute)}
+.brand-sub{margin-top:2px}
+.pill{border:1px solid var(--line);background:#ffffff04;border-radius:30px;padding:5px 13px;font-weight:500;white-space:nowrap}
+#hdrVer:before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:100%;background:#98dcba;vertical-align:2px}
+.hero,.release-card,.feat{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.hero{overflow:hidden;isolation:isolate;padding:36px 38px;background:linear-gradient(114deg,#212126 0%,#19191e 60%,#26272c);border-color:#ffffff21;box-shadow:inset 0 1px #ffffff09,0 12px 42px #0002}
+.hero:before{content:"";position:absolute;z-index:-1;width:58%;height:145%;right:-6%;top:-35%;transform:rotate(24deg);background:repeating-radial-gradient(ellipse 69% 47% at 99% 9%,transparent 0 10px,#d8dff942 10.5px,transparent 11.5px);mask-image:linear-gradient(110deg,transparent 16%,#000 70%,transparent 93%)}
+h1,h3,p{margin:0}
+h1{font-size:clamp(30px,4.2vw,41px);line-height:1.3;letter-spacing:-.9px;font-weight:700}
+h1 span{color:#c4c5ce}
+.lead{margin:14px 0 24px;color:#b8b9c2;max-width:570px;text-wrap:pretty}
+.btn{font-family:inherit;font-weight:600;font-size:14px;line-height:1.5;border:1px solid #ffffff21;gap:9px;color:#ededf2;background:#ffffff08;cursor:pointer;border-radius:10px;padding:12px 19px;justify-content:center;transition:background .16s,border-color .16s}
+.btn:hover{background:#ffffff14;border-color:#ffffff48}
+.btn-primary{background:linear-gradient(180deg,#fff,#dedee5);color:#151518;box-shadow:0 4px 14px #0003}
+.btn-primary:hover{background:#fff}
+.btn-sm{padding:7px 12px;font-size:12px;flex:none;border-radius:8px}
+.cmd-box{margin-top:24px;background:#101013db;padding:15px 18px;border:1px solid #ffffff12;border-radius:12px}
+.cmd-code,.sha-val{font:13px/1.65 "JetBrains Mono",Consolas,monospace;overflow-wrap:anywhere;color:#c8c9d2}
+.cmd-code{margin-top:5px}
+.cmd-left,.sha-val{min-width:0}
+.kw{color:#bacdf4}.pipe{color:#878998}
+.release-card{margin:16px 0;padding:24px 30px}
+.section-title{font-size:18px;font-weight:600}
+.meta-row{display:grid;grid-template-columns:1fr 1.1fr 1fr 1.5fr;margin:20px 0;gap:10px;color:var(--mute);font-size:13px}
+.meta-row div+div{border-left:1px solid var(--line);padding-left:22px}
+.meta-row strong{display:block;font-size:15px;font-weight:600;margin-top:3px;color:#eeeef1}
+.notes-box,.feat p,.guide{font-size:14px;color:var(--mute)}
+.sha-row{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.sha-val{font-size:12px;color:#aeafba}
+.sha-val b{margin-right:12px;color:#e5e5ea;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.feat{padding:22px 26px;border-radius:15px}
+.feat h3{font-size:16px;letter-spacing:-.2px;margin-bottom:6px;font-weight:600;display:flex;align-items:center;gap:11px}
+.feat svg{width:20px;height:20px;color:#b8c4d9}
+.guide{margin:20px 0;padding:0 6px}.guide summary{color:#ddd;cursor:pointer}.guide p{margin-top:10px}.guide a,.footer a{text-decoration:underline;text-underline-offset:3px}
+.footer{border-top:1px solid var(--line);padding:22px 0 4px;text-align:center}
+@media(max-width:740px){
+.wrap{padding:22px 15px}.hero,.release-card,.feat{padding:22px}.hero:before{opacity:.4}
+.meta-row{grid-template-columns:1fr 1fr;gap:14px}.meta-row div+div{padding:0;border:none}.grid{grid-template-columns:1fr}
+.sha-row{align-items:flex-start;flex-direction:column}.cta-row{flex-wrap:wrap}.pill-sky{display:none}
+}
+@media(max-width:540px){
+.wrap{padding:20px 12px}.hero,.release-card,.feat{padding:20px 17px}.topbar{margin-bottom:17px}.brand{gap:8px}.brand-icon{width:38px;height:38px}.brand-name{font-size:20px}.brand-sub{font-size:10px}
+.pill{padding:4px 9px;font-size:11px}.lead{font-size:13px;margin:11px 0 18px}
+h1{font-size:clamp(20px,6vw,30px);letter-spacing:-.45px}.cta-row{display:grid;gap:10px}.btn{font-size:13px}
+.cmd-box{align-items:flex-start;flex-direction:column;padding:13px;margin-top:16px}.cmd-code{font-size:12px}.btn-sm{font-size:12px}
+.meta-row strong{font-size:13px}.section-title{font-size:16px}.feat h3{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 64 64">
+          <polygon points="35,10 16,36 30,36 27,54 48,28 34,28" fill="#EAEAEF" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Tweak</div>
+        <div class="brand-sub">Graphite Edition • Windows 10 / 11</div>
+      </div>
+    </a>
+    <div class="badges">
+      <span class="pill pill-ver" id="hdrVer">กำลังโหลดเวอร์ชัน...</span>
+      <span class="pill pill-sky">Portable EXE</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>ปรับแต่ง Windows<br><span>สำหรับเล่นเกมในไฟล์เดียว</span></h1>
+    <p class="lead">จัดการโปรเซส วัดความหน่วง และเทียบ DNS<br>รองรับ Windows 10 / 11 และ BlitzOS</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" id="btnDownload" href="./Tweak.exe" download="Tweak.exe">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="btnDownloadTxt">ดาวน์โหลด Tweak.exe</span>
+      </a>
+      <button type="button" class="btn" id="btnCopyPs" onclick="copyText(PS_CMD, this, 'คัดลอกคำสั่งแล้ว ✓')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>คัดลอกคำสั่ง PowerShell</span>
+      </button>
+    </div>
+
+    <div class="cmd-box">
+      <div class="cmd-left">
+        <div class="cmd-label">PowerShell · เรียกใช้ในฐานะผู้ดูแลระบบ</div>
+        <div class="cmd-code" id="psCmdText"><span class="kw">irm</span> https://tweaktweakqwe.github.io/tweak-win/run.ps1 <span class="pipe">|</span> <span class="kw">iex</span></div>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="copyText(PS_CMD, this, 'คัดลอกแล้ว ✓')">คัดลอก</button>
+    </div>
+  </section>
+
+  <section class="release-card" aria-live="polite">
+    <div class="release-hdr">
+      <div class="section-title">เวอร์ชันล่าสุด</div>
+      <span class="pill pill-ver" id="relStatus">Windows x64</span>
+    </div>
+    <div class="meta-row">
+      <div>เวอร์ชัน: <strong id="metaVer">—</strong></div>
+      <div>วันที่บิลด์: <strong id="metaDate">—</strong></div>
+      <div>ขนาดไฟล์: <strong id="metaSize">—</strong></div>
+      <div>ระบบที่รองรับ: <strong>Windows 10 / 11 (x64)</strong></div>
+    </div>
+    <div class="notes-box" id="metaNotes">กำลังดึงรายละเอียดรีลีสล่าสุดจาก version.json...</div>
+    <div class="sha-row">
+      <div class="sha-val" id="metaSha"><b>SHA-256</b>—</div>
+      <button type="button" class="btn btn-sm" id="btnCopySha" onclick="copySha(this)">คัดลอก SHA-256</button>
+    </div>
+  </section>
+
+  <details class="guide"><summary>วิธีตรวจสอบไฟล์และเริ่มใช้งาน</summary>
+    <p>เปิด PowerShell ในโฟลเดอร์ดาวน์โหลด แล้วใช้ <code>Get-FileHash .\Tweak.exe -Algorithm SHA256</code> เปรียบเทียบผลกับ SHA-256 ด้านบน หากไม่ตรงกันอย่าเปิดไฟล์</p>
+    <p>เปิด Tweak.exe ด้วย Run as administrator หากใช้คำสั่งรันด่วน โปรดอ่าน <a href="./run.ps1">run.ps1</a> ก่อน เพราะคำสั่งจะดาวน์โหลดและรันสคริปต์ทันที ควรสำรองข้อมูลก่อนปรับค่า เพราะบางรายการย้อนกลับไม่ได้</p>
+  </details>
+  <section class="grid" aria-label="ความสามารถหลัก">
+    <article class="feat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4H21V18H3ZM8 21H16M7 14V11M12 14V8M17 14V10"/></svg>Process Manager</h3><p>ค้นหาโปรเซสด้วยชื่อหรือ PID ดูการใช้ CPU และ RAM พร้อมปรับลำดับความสำคัญของแอปที่รองรับ</p></article>
+    <article class="feat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12H22M12 2A10 10 0 1 1 12 22A10 10 0 1 1 12 2M12 2Q3 12 12 22Q21 12 12 2"/></svg>Network &amp; DNS</h3><p>เปรียบเทียบ DNS จาก 4 ผู้ให้บริการ ทดสอบความเร็วอินเทอร์เน็ต และติดตามค่า Ping กับ Jitter</p></article>
+    <article class="feat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 12H7L10 3L14 21L17 12H22"/></svg>Gaming &amp; Latency</h3><p>ตรวจความหน่วง DPC ทดสอบเมาส์และความเร็วดิสก์ พร้อมตั้งค่า Power Plan ให้เหมาะกับการเล่นเกม</p></article>
+    <article class="feat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 3H17L21 7V21H4ZM8 3V10H16V3M8 21V14H17V21"/></svg>Profiles &amp; Backup</h3><p>บันทึกโปรไฟล์เป็นไฟล์ JSON ตรวจสอบค่า Registry ที่สำรองไว้ และคืนค่าเฉพาะรายการที่รองรับ</p></article>
+  </section>
+
+  <footer class="footer">
+    Tweak Windows Optimizer • <a href="./version.json">version.json</a> • <a href="./run.ps1">run.ps1</a>
+  </footer>
+</main>
+
+<script>
+const PS_CMD = "irm https://tweaktweakqwe.github.io/tweak-win/run.ps1 | iex";
+let LATEST_SHA = "";
+
+function flashBtn(btn, doneText) {
+  if (!btn) return;
+  if (btn.disabled) return;
+  btn.disabled = true;
+  const orig = btn.innerHTML;
+  btn.textContent = doneText;
+  setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 1700);
+}
+
+async function copyText(text, btn, doneText) {
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    flashBtn(btn, doneText || "คัดลอกแล้ว ✓");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); flashBtn(btn, doneText || "คัดลอกแล้ว ✓"); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copySha(btn) {
+  if (!LATEST_SHA) return;
+  copyText(LATEST_SHA, btn, "คัดลอก SHA-256 แล้ว ✓");
+}
+
+async function loadVersion() {
+  try {
+    const res = await fetch(`./version.json?cb=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const v = await res.json();
+    const ver = v.version ? `v${v.version}` : "ล่าสุด";
+    const sizeMb = v.size ? `${(v.size / (1024 * 1024)).toFixed(2)} MB` : "—";
+    LATEST_SHA = /^[a-f0-9]{64}$/i.test(v.sha256) ? v.sha256 : "";
+
+    document.getElementById("hdrVer").textContent = `${ver}`;
+    document.getElementById("btnDownloadTxt").textContent = `ดาวน์โหลด Tweak.exe (${ver})`;
+    document.getElementById("metaVer").textContent = ver;
+    document.getElementById("metaDate").textContent = v.build_date || "—";
+    document.getElementById("metaSize").textContent = sizeMb;
+    document.getElementById("metaNotes").textContent = v.notes || "อัปเดตประสิทธิภาพและความเสถียร";
+    document.getElementById("metaSha").innerHTML = `<b>SHA-256</b>${LATEST_SHA || "—"}`;
+  } catch {
+    document.getElementById("hdrVer").textContent = "เวอร์ชันล่าสุด";
+    document.getElementById("metaNotes").textContent = "พร้อมดาวน์โหลดไฟล์ Tweak.exe ล่าสุด หรือเปิดดูรายละเอียดใน version.json";
+  }
+}
+
+loadVersion();
+</script>
+</body>
+</html>
